@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+# data + run artefacts are large; never commit
+data/
+runs/
+!data/.gitkeep
+!runs/.gitkeep
+.ipynb_checkpoints/
+*.tif
+*.tiff
+*.safetensors
+*.pt
+*.bin
+.env
+
+# local editor settings
+.vscode/
+
+# demo scenes are reproducible from tools/make_demo_scenes.py (fixed seed)
+demo/

@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-palette="cyan" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SatQuery AI — Agentic Satellite Imagery Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* -------------------------------------------------------------------------
+   SATQUERY AI — MODERN HIGH-AESTHETIC GLASSMORPHIC UI
+   ------------------------------------------------------------------------- */
+:root {
+  --bg: #090d16;
+  --panel: rgba(15, 23, 42, 0.75);
+  --panel-solid: #0f172a;
+  --panel-hover: rgba(30, 41, 59, 0.8);
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --subtle: #64748b;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  
+  /* Accent Gradients */
+  --accent: #00f2fe;
+  --accent-grad: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  --accent-glow: rgba(0, 242, 254, 0.25);
+  
+  --ok: #10b981;
+  --ok-glow: rgba(16, 185, 129, 0.2);
+  --warn: #f59e0b;
+  --warn-glow: rgba(245, 158, 11, 0.2);
+  --bad: #ef4444;
+  --bad-glow: rgba(239, 68, 68, 0.2);
+  
+  --chip: rgba(255, 255, 255, 0.05);
+  --chip-hover: rgba(255, 255, 255, 0.1);
+  --radius-lg: 16px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  
+  --pad: 1.25rem;
+  --gap: 1.5rem;
+  --thumb: 96px;
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root[data-theme="light"] {
+  --bg: #f8fafc;
+  --panel: rgba(255, 255, 255, 0.85);
+  --panel-solid: #ffffff;
+  --panel-hover: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #94a3b8;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.15);
+  --chip: rgba(0, 0, 0, 0.04);
+  --chip-hover: rgba(0, 0, 0, 0.08);
+  --accent: #0284c7;
+  --accent-grad: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  --accent-glow: rgba(2, 132, 199, 0.2);
+}
+
+:root[data-palette="emerald"] {
+  --accent: #10b981;
+  --accent-grad: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  --accent-glow: rgba(16, 185, 129, 0.25);
+}
+
+:root[data-palette="amber"] {
+  --accent: #f59e0b;
+  --accent-grad: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  --accent-glow: rgba(245, 158, 11, 0.25);
+}
+
+:root[data-density="compact"] {
+  --pad: 0.85rem;
+  --gap: 1rem;
+  --thumb: 72px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-main);
+  font-size: 14.5px;
+  line-height: 1.5;
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(79, 172, 254, 0.05) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+/* ------------------------------------------------------------------------- Header */
+header {
+  padding: 1rem 2rem;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--accent-grad);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.brand-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: #ffffff;
+}
+
+.brand h1 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.brand .sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.spacer { flex: 1; }
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--chip);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.appearance-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.seg-group {
+  display: inline-flex;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.seg-group button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.seg-group button:hover { color: var(--ink); }
+.seg-group button[aria-pressed="true"] {
+  background: var(--panel-solid);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ------------------------------------------------------------------------- Main Layout */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--gap);
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 420px 1fr;
+}
+
+@media (max-width: 1024px) {
+  main { grid-template-columns: 1fr; }
+}
+
+.glass-card {
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--pad);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--line-strong);
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+h2 .num {
+  width: 22px;
+  height: 22px;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------------------- Forms & Inputs */
+.dropzone {
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--chip);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.dropzone:hover, .dropzone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.dropzone input[type=file] {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dropzone-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  background: var(--chip);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.dropzone-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dropzone-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 1rem 0 0.35rem;
+}
+
+select, textarea, input[type=text] {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease;
+}
+
+select:focus, textarea:focus, input[type=text]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.btn {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--accent-grad);
+  color: #ffffff;
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+.btn-secondary {
+  background: var(--chip);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover {
+  background: var(--chip-hover);
+  border-color: var(--line-strong);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ------------------------------------------------------------------------- Cards & Chips */
+.img-card {
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.img-card img {
+  width: var(--thumb);
+  height: var(--thumb);
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.img-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.img-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  font-size: 0.73rem;
+  font-weight: 500;
+}
+
+.chip.ok { color: var(--ok); border-color: rgba(16, 185, 129, 0.3); background: var(--ok-glow); }
+.chip.warn { color: var(--warn); border-color: rgba(245, 158, 11, 0.3); background: var(--warn-glow); }
+.chip.bad { color: var(--bad); border-color: rgba(239, 68, 68, 0.3); background: var(--bad-glow); }
+
+.example-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.65rem 0 1rem;
+}
+
+.example-chip {
+  background: var(--chip);
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.example-chip:hover {
+  background: var(--chip-hover);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ------------------------------------------------------------------------- Answer Hero Panel */
+.answer-hero {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.7) 100%);
+  border: 1px solid var(--line-strong);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.answer-text {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+}
+
+.confidence-bar-container {
+  margin: 1rem 0;
+}
+
+.confidence-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.confidence-bar {
+  height: 8px;
+  background: var(--chip);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.confidence-fill {
+  height: 100%;
+  background: var(--accent-grad);
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.metrics-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.metric-item b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------------- Tabbed Hub */
+.tab-header {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+
+.tab-btn {
+  padding: 0.65rem 1.1rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* ------------------------------------------------------------------------- Tables & Code */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th, td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  background: var(--chip);
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.73rem;
+  letter-spacing: 0.05em;
+}
+
+code {
+  font-family: var(--font-mono);
+  background: var(--chip);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.82em;
+  color: var(--accent);
+  border: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------------------------- Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-card {
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background: #000;
+}
+
+.gallery-card figcaption {
+  padding: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------------------- Execution Trace */
+.trace-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.trace-step {
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.trace-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  width: 60px;
+}
+
+.trace-step-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  width: 160px;
+}
+
+.trace-step-detail {
+  flex: 1;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.trace-step-time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--subtle);
+}
+
+.hint-text {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.88rem;
+}
+
+.err-text {
+  color: var(--bad);
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <div>
+      <h1>SatQuery AI</h1>
+      <div class="sub">Agentic Vision-Language Assistant · ISRO/SAC Challenge</div>
+    </div>
+  </div>
+  
+  <div class="spacer"></div>
+  
+  <div class="status-bar" id="health-bar">
+    <span class="status-dot"></span>
+    <span id="health-text">Initializing system...</span>
+  </div>
+  
+  <div class="appearance-controls">
+    <div class="seg-group" data-axis="theme" title="Theme">
+      <button type="button" data-value="dark" aria-pressed="true">☾</button>
+      <button type="button" data-value="light">☀</button>
+    </div>
+    <div class="seg-group" data-axis="palette" title="Accent Color">
+      <button type="button" data-value="cyan" aria-pressed="true">◆</button>
+      <button type="button" data-value="emerald">◈</button>
+      <button type="button" data-value="amber">▲</button>
+    </div>
+    <div class="seg-group" data-axis="density" title="Density">
+      <button type="button" data-value="comfortable" aria-pressed="true">≡</button>
+      <button type="button" data-value="compact">▤</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- LEFT COLUMN: INPUT & QUERY SETUP -->
+  <div style="display:flex; flex-direction:column; gap: var(--gap);">
+    
+    <!-- 1. IMAGE WORKSPACE CARD -->
+    <section class="glass-card">
+      <h2><span class="num">1</span> Raster Workspace</h2>
+      
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="file-input" accept=".tif,.tiff,.png,.jpg,.jpeg,.npy" multiple>
+        <div class="dropzone-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        </div>
+        <div class="dropzone-text">Drop Satellite Rasters Here</div>
+        <div class="dropzone-sub">GeoTIFF, PNG, JPEG or NumPy arrays</div>
+      </div>
+      
+      <label for="modality-select">Band Modality Override</label>
+      <select id="modality-select">
+        <option value="">Auto-detect from pixel statistics & spectral metadata</option>
+        <option value="optical">Optical (RGB / Multispectral)</option>
+        <option value="sar">SAR (Synthetic Aperture Radar / dB)</option>
+      </select>
+      
+      <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+        <button id="btn-upload" class="btn btn-primary" style="flex:1;">Register Raster(s)</button>
+        <button id="btn-reset" class="btn btn-secondary" title="Clear current session">Clear Session</button>
+      </div>
+      <div id="upload-err" class="err-text" style="margin-top: 0.5rem;"></div>
+      
+      <label style="margin-top:1.25rem;">Quick Load Sample Datasets</label>
+      <div class="example-chips" style="margin-top:0.35rem;">
+        <div class="example-chip" id="demo-urban">🏙️ Urban Change (2020 vs 2024)</div>
+        <div class="example-chip" id="demo-amazon">🌳 Deforestation (2020 vs 2024)</div>
+        <div class="example-chip" id="demo-coastal">🚢 Coastal Harbor (Optical + SAR)</div>
+        <div class="example-chip" id="demo-agri">🌾 Crop Health (4-Band NDVI)</div>
+      </div>
+
+      <label style="margin-top:1rem;">Registered Rasters</label>
+      <div id="image-list"><p class="hint-text">No images registered in this session.</p></div>
+      <div id="pair-info"></div>
+    </section>
+    
+    <!-- 2. NATURAL LANGUAGE QUERY CARD -->
+    <section class="glass-card">
+      <h2><span class="num">2</span> Agentic Query Engine</h2>
+      
+      <textarea id="query-input" placeholder="Ask anything, e.g.: What changed between these two dates?"></textarea>
+      
+      <div class="example-chips">
+        <div class="example-chip" data-q="Describe this satellite scene.">⚡ Describe Scene</div>
+        <div class="example-chip" data-q="How much of the scene is vegetation?">🌿 Vegetation %</div>
+        <div class="example-chip" data-q="Locate water bodies.">🌊 Locate Water</div>
+        <div class="example-chip" data-q="What changed between the two dates?">🔄 Change Detection</div>
+        <div class="example-chip" data-q="What land cover types are present?">🏗️ Land Cover</div>
+      </div>
+      
+      <button id="btn-ask" class="btn btn-primary" style="width: 100%; padding: 0.85rem;">
+        <span>Run Agentic Pipeline</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- 3. TOOL MENU DRAWER -->
+    <section class="glass-card">
+      <h2><span class="num">3</span> Pruned Tool Menu</h2>
+      <div id="tool-menu-content"><p class="hint-text">Register an image to evaluate tool availability.</p></div>
+    </section>
+  </div>
+  
+  <!-- RIGHT COLUMN: RESULTS & INTELLIGENCE HUB -->
+  <div style="display:flex; flex-direction:column;">
+    
+    <!-- HERO ANSWER BANNER -->
+    <div id="answer-hero-container">
+      <div class="glass-card answer-hero">
+        <div id="answer-body" class="answer-text">
+          <span class="hint-text">Upload satellite imagery and enter a question to execute the ground-truth pipeline.</span>
+        </div>
+        
+        <div class="confidence-bar-container" id="conf-container" style="display:none;">
+          <div class="confidence-label">
+            <span>Grounding Confidence</span>
+            <span id="conf-val">0%</span>
+          </div>
+          <div class="confidence-bar">
+            <div id="conf-fill" class="confidence-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        
+        <div class="metrics-strip" id="metrics-strip" style="display:none;">
+          <div class="metric-item">Intent: <b id="m-intent">—</b></div>
+          <div class="metric-item">Latency: <b id="m-latency">—</b></div>
+          <div class="metric-item">Router: <b id="m-router">—</b></div>
+        </div>
+        
+        <div id="export-bar" style="display:none; margin-top: 1rem; gap: 0.5rem; flex-wrap: wrap;">
+          <a id="link-pdf" href="#" target="_blank" class="btn btn-secondary" style="font-size:0.8rem; padding:0.4rem 0.8rem;">📄 Download PDF Report</a>
+          <a id="link-md" href="#" target="_blank" class="btn btn-secondary" style="font-size:0.8rem; padding:0.4rem 0.8rem;">📝 Markdown Summary</a>
+          <a id="link-json" href="#" target="_blank" class="btn btn-secondary" style="font-size:0.8rem; padding:0.4rem 0.8rem;">🔍 Raw JSON Receipt</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- TABBED HUB -->
+    <section class="glass-card" style="flex:1;">
+      <div class="tab-header">
+        <button class="tab-btn active" data-tab="tab-evidence">Verified Evidence</button>
+        <button class="tab-btn" data-tab="tab-overlays">Maps & Overlays</button>
+        <button class="tab-btn" data-tab="tab-trace">Execution Trace</button>
+      </div>
+      
+      <!-- TAB 1: EVIDENCE -->
+      <div id="tab-evidence" class="tab-pane active">
+        <div id="evidence-content"><p class="hint-text">No evidence evaluated yet.</p></div>
+      </div>
+      
+      <!-- TAB 2: OVERLAYS -->
+      <div id="tab-overlays" class="tab-pane">
+        <div id="artifacts-content"><p class="hint-text">No visual maps or overlays produced for this query.</p></div>
+      </div>
+      
+      <!-- TAB 3: TRACE -->
+      <div id="tab-trace" class="tab-pane">
+        <div id="trace-content"><p class="hint-text">No trace history available.</p></div>
+      </div>
+    </section>
+    
+  </div>
+</main>
+
+<script>
+const SESSION = new URLSearchParams(location.search).get("session") || "default";
+
+const api = async (path, opts = {}) => {
+  const res = await fetch(path, {
+    ...opts,
+    headers: { "X-Session-Id": SESSION, ...(opts.headers || {}) },
+  });
+  const text = await res.text();
+  let data;
+  try { data = JSON.parse(text); } catch { data = { error: text }; }
+  if (!res.ok) throw new Error(data.error || data.detail || res.statusText);
+  return data;
+};
+
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let appState = { images: [], pair: null, lastResult: null };
+
+/* ---------------------------------------------------------------- Health check */
+async function checkHealth() {
+  try {
+    const h = await api("/api/v1/health");
+    const b = h.backends || {};
+    const routerName = h.router ? h.router.primary : "?";
+    
+    el("health-text").innerHTML = 
+      `Router: <code>${esc(routerName)}</code> · Text: <code>${esc(b.text?.backend || "?")}</code> · Change: <code>${esc(b.change_map?.backend || "?")}</code> · Fusion: <code>${esc(b.fusion?.backend || "?")}</code>`;
+  } catch (e) {
+    el("health-text").textContent = "API Disconnected: " + e.message;
+  }
+}
+checkHealth();
+
+/* ---------------------------------------------------------------- Image Management */
+async function refreshImages() {
+  const data = await api("/api/v1/images");
+  appState.images = data.images || [];
+  
+  if (appState.images.length === 0) {
+    el("image-list").innerHTML = '<p class="hint-text">No images registered in this session.</p>';
+    el("pair-info").innerHTML = '';
+  } else {
+    el("image-list").innerHTML = appState.images.map(renderImageCard).join('');
+  }
+  
+  if (appState.images.length === 2) {
+    const [a, b] = appState.images;
+    try {
+      const pair = await api("/api/v1/pairs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image_a: a.image_id, image_b: b.image_id }),
+      });
+      appState.pair = pair;
+      const c = pair.check || {};
+      el("pair-info").innerHTML = `
+        <div class="img-card" style="border-color: ${c.ok ? 'var(--ok)' : 'var(--bad)'}; margin-top:0.75rem;">
+          <div class="img-meta">
+            <b>Bi-temporal Pair:</b> <span class="chip ${c.ok ? 'ok' : 'bad'}">${esc(c.pair_type)} ${c.ok ? '✓ Compatible' : '✕ Unusable'}</span>
+            <div style="font-size:0.78rem; color:var(--muted); margin-top:0.25rem;">
+              ${(c.reasons || []).map(esc).join('<br>')}
+            </div>
+          </div>
+        </div>`;
+    } catch (e) {
+      el("pair-info").innerHTML = `<div class="err-text">${esc(e.message)}</div>`;
+    }
+  } else {
+    appState.pair = null;
+    el("pair-info").innerHTML = '';
+  }
+  
+  refreshToolMenu();
+}
+
+function renderImageCard(r) {
+  const v = r.validation || {};
+  const s = v.summary || {};
+  
+  return `
+    <div class="img-card">
+      <img src="/api/v1/images/${encodeURIComponent(r.image_id)}/preview?session=${encodeURIComponent(SESSION)}" 
+           alt="preview" onerror="this.style.display='none'">
+      <div class="img-meta">
+        <div class="img-name">${esc(r.original_name)}</div>
+        <div class="badge-row">
+          <span class="chip ${v.ok ? 'ok' : 'bad'}">${v.ok ? 'Valid' : 'Rejected'}</span>
+          <span class="chip">${esc(v.modality)} ${(v.modality_confidence ?? 0).toFixed(2)}</span>
+          <span class="chip">${s.width}×${s.height} px (${s.bands}b)</span>
+          ${s.crs ? `<span class="chip">${esc(s.crs)}</span>` : `<span class="chip warn">No CRS</span>`}
+        </div>
+      </div>
+    </div>`;
+}
+
+async function refreshToolMenu() {
+  try {
+    const data = await api("/api/v1/tools");
+    const menu = data.menu || { offered: [], withheld: [] };
+    
+    let html = '<div class="badge-row" style="margin-bottom:0.5rem;">';
+    html += menu.offered.map(t => `<span class="chip ok">✓ ${esc(t)}</span>`).join('');
+    html += '</div>';
+    
+    if (menu.withheld.length) {
+      html += '<table style="margin-top:0.5rem;"><tr><th>Withheld Tool</th><th>Reason</th></tr>';
+      html += menu.withheld.map(w => `<tr><td><code>${esc(w.tool)}</code></td><td>${esc(w.reason)}</td></tr>`).join('');
+      html += '</table>';
+    }
+    el("tool-menu-content").innerHTML = html;
+  } catch (e) {
+    el("tool-menu-content").innerHTML = `<p class="err-text">${esc(e.message)}</p>`;
+  }
+}
+
+/* Upload handler */
+el("btn-upload").onclick = async () => {
+  const input = el("file-input");
+  if (!input.files.length) {
+    el("upload-err").textContent = "Select a raster file first.";
+    return;
+  }
+  el("btn-upload").disabled = true;
+  el("upload-err").textContent = "";
+  
+  try {
+    for (const file of input.files) {
+      const form = new FormData();
+      form.append("file", file);
+      const mod = el("modality-select").value;
+      if (mod) form.append("modality", mod);
+      await api("/api/v1/images", { method: "POST", body: form });
+    }
+    input.value = "";
+    await refreshImages();
+  } catch (e) {
+    el("upload-err").textContent = e.message;
+  } finally {
+    el("btn-upload").disabled = false;
+  }
+};
+
+/* Reset handler */
+el("btn-reset").onclick = async () => {
+  await api(`/api/v1/sessions/${encodeURIComponent(SESSION)}`, { method: "DELETE" });
+  appState = { images: [], pair: null, lastResult: null };
+  refreshImages();
+  el("answer-body").innerHTML = '<span class="hint-text">Session cleared. Upload imagery to begin.</span>';
+  el("conf-container").style.display = "none";
+  el("metrics-strip").style.display = "none";
+  el("export-bar").style.display = "none";
+  el("evidence-content").innerHTML = '<p class="hint-text">No evidence evaluated yet.</p>';
+  el("artifacts-content").innerHTML = '<p class="hint-text">No visual maps or overlays produced for this query.</p>';
+  el("trace-content").innerHTML = '<p class="hint-text">No trace history available.</p>';
+};
+
+/* Example prompt chips */
+document.querySelectorAll(".example-chip[data-q]").forEach(chip => {
+  chip.onclick = () => { el("query-input").value = chip.dataset.q; };
+});
+
+/* Demo sample loader handler */
+async function loadDemoSample(files, defaultQuery) {
+  try {
+    el("upload-err").innerHTML = '<span style="color:var(--accent);">Loading sample imagery into workspace...</span>';
+    await api(`/api/v1/sessions/${encodeURIComponent(SESSION)}`, { method: "DELETE" });
+    appState = { images: [], pair: null, lastResult: null };
+    for (const item of files) {
+      const form = new FormData();
+      form.append("filename", item.filename);
+      if (item.modality) form.append("modality", item.modality);
+      await api("/api/v1/images/demo", { method: "POST", body: form });
+    }
+    await refreshImages();
+    if (defaultQuery) el("query-input").value = defaultQuery;
+    el("upload-err").textContent = "";
+  } catch (e) {
+    el("upload-err").textContent = "Sample load error: " + e.message;
+  }
+}
+
+if (el("demo-urban")) {
+  el("demo-urban").onclick = () => loadDemoSample([
+    { filename: "urban_expansion_2020.png" },
+    { filename: "urban_expansion_2024.png" }
+  ], "What changed between 2020 and 2024?");
+}
+if (el("demo-amazon")) {
+  el("demo-amazon").onclick = () => loadDemoSample([
+    { filename: "amazon_deforestation_2020.png" },
+    { filename: "amazon_deforestation_2024.png" }
+  ], "How much forest area was cleared?");
+}
+if (el("demo-coastal")) {
+  el("demo-coastal").onclick = () => loadDemoSample([
+    { filename: "coastal_harbor_4band.npy", modality: "optical" },
+    { filename: "coastal_harbor_sar_vv_vh.npy", modality: "sar" }
+  ], "Classify land cover using optical and SAR fusion.");
+}
+if (el("demo-agri")) {
+  el("demo-agri").onclick = () => loadDemoSample([
+    { filename: "agricultural_health_4band.npy", modality: "optical" }
+  ], "How much of the scene is vegetation?");
+}
+
+/* ---------------------------------------------------------------- Execution & Results */
+el("btn-ask").onclick = async () => {
+  const query = el("query-input").value.trim();
+  if (!query) return;
+  
+  el("btn-ask").disabled = true;
+  el("answer-body").innerHTML = '<div class="hint-text">Running agentic loop: Validate → Prune → Route → Execute → Compose...</div>';
+  
+  try {
+    const body = { query };
+    if (appState.pair?.check?.ok) {
+      body.pair_id = appState.pair.pair_id;
+    } else {
+      body.image_ids = appState.images.map(r => r.image_id);
+    }
+    
+    const result = await api("/api/v1/query", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    
+    appState.lastResult = result;
+    renderResult(result);
+  } catch (e) {
+    el("answer-body").innerHTML = `<div class="err-text">Execution Error: ${esc(e.message)}</div>`;
+  } finally {
+    el("btn-ask").disabled = false;
+  }
+};
+
+function renderResult(r) {
+  /* Hero Answer */
+  el("answer-body").textContent = r.answer;
+  
+  const pct = Math.round((r.confidence || 0) * 100);
+  el("conf-val").textContent = `${pct}%`;
+  el("conf-fill").style.width = `${Math.max(2, pct)}%`;
+  el("conf-container").style.display = "block";
+  
+  el("m-intent").textContent = r.intent || '—';
+  el("m-latency").textContent = `${r.duration_ms} ms`;
+  el("m-router").textContent = r.plan?.router || '—';
+  el("metrics-strip").style.display = "flex";
+  
+  const reportBase = `/api/v1/queries/${encodeURIComponent(r.query_id)}/report?session=${encodeURIComponent(SESSION)}`;
+  el("link-pdf").href = `${reportBase}&format=pdf`;
+  el("link-md").href = `${reportBase}&format=md`;
+  el("link-json").href = `${reportBase}&format=json`;
+  el("export-bar").style.display = "flex";
+  
+  /* Evidence Tab */
+  const cites = r.citations || [];
+  if (cites.length) {
+    el("evidence-content").innerHTML = `
+      <table>
+        <tr><th>Claim</th><th>Measurement</th><th>Value</th><th>Source Tool</th></tr>
+        ${cites.map(c => `
+          <tr>
+            <td><b>${esc(c.claim)}</b></td>
+            <td><code>${esc(c.key)}</code></td>
+            <td><b>${esc(c.value)}</b></td>
+            <td><code>${esc(c.tool)}</code></td>
+          </tr>
+        `).join('')}
+      </table>`;
+  } else {
+    el("evidence-content").innerHTML = '<p class="hint-text">No claim in this answer was tied to a direct tool measurement.</p>';
+  }
+  
+  /* Overlays Tab */
+  const artifacts = Object.entries(r.artifacts || {});
+  if (artifacts.length) {
+    el("artifacts-content").innerHTML = `
+      <div class="gallery-grid">
+        ${artifacts.map(([name, url]) => `
+          <figure class="gallery-card">
+            <a href="${esc(url)}" target="_blank">
+              <img src="${esc(url)}" alt="${esc(name)}">
+            </a>
+            <figcaption><code>${esc(name)}</code></figcaption>
+          </figure>
+        `).join('')}
+      </div>`;
+  } else {
+    el("artifacts-content").innerHTML = '<p class="hint-text">No visual maps or overlays generated for this query.</p>';
+  }
+  
+  /* Trace Tab */
+  const trace = r.trace || { entries: [] };
+  const entries = trace.entries || [];
+  if (entries.length) {
+    el("trace-content").innerHTML = `
+      <div class="trace-timeline">
+        ${entries.map(e => {
+          const cls = { ok: "ok", error: "bad", withheld: "warn" }[e.status] || "";
+          return `
+            <div class="trace-step">
+              <div class="trace-step-num">Step ${esc(e.step)}</div>
+              <div class="trace-step-name">${esc(e.name)}</div>
+              <span class="chip ${cls}">${esc(e.status)}</span>
+              <div class="trace-step-detail">${esc(e.detail)}</div>
+              <div class="trace-step-time">${e.duration_ms} ms</div>
+            </div>`;
+        }).join('')}
+      </div>`;
+  } else {
+    el("trace-content").innerHTML = '<p class="hint-text">No trace entries logged.</p>';
+  }
+}
+
+/* ---------------------------------------------------------------- Tabs & Appearance */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    el(btn.dataset.tab).classList.add("active");
+  };
+});
+
+document.querySelectorAll(".seg-group").forEach(group => {
+  const axis = group.dataset.axis;
+  group.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      group.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      document.documentElement.setAttribute(`data-${axis}`, btn.dataset.value);
+    };
+  });
+});
+
+refreshImages().catch(() => {});
+</script>
+</body>
+</html>
