@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "excludeFiles": "{tests/**,notebooks/**,docs/**,*.md,start_server.*}"
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",

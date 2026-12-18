@@ -105,7 +105,7 @@ def create_app(config=None, *, sessions_root=None):
                 "the API at <code>/docs</code> still works.</p>",
                 status_code=200,
             )
-        return FileResponse(_UI_FILE, media_type="text/html")
+        return HTMLResponse(_UI_FILE.read_text(encoding="utf-8"))
 
     @app.get("/api/v1/health")
     async def health() -> dict[str, Any]:
