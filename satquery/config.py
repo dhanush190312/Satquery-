@@ -9,6 +9,7 @@ adapter asks :meth:`SatQueryConfig.dataset_root` instead.
 from __future__ import annotations
 
 import os
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
@@ -118,8 +119,10 @@ class SatQueryConfig:
     @classmethod
     def from_env(cls, **overrides: Any) -> "SatQueryConfig":
         root = repo_root()
-        data_root = Path(os.environ.get("SATQUERY_DATA_ROOT") or root / "data")
-        runs_dir = Path(os.environ.get("SATQUERY_RUNS_DIR") or root / "runs")
+        is_vercel = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+        default_base = Path(tempfile.gettempdir()) / "satquery" if is_vercel else root
+        data_root = Path(os.environ.get("SATQUERY_DATA_ROOT") or default_base / "data")
+        runs_dir = Path(os.environ.get("SATQUERY_RUNS_DIR") or default_base / "runs")
         cache_dir = Path(os.environ.get("SATQUERY_CACHE_DIR") or data_root / ".cache")
         cfg = cls(
             data_root=data_root,

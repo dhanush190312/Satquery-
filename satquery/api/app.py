@@ -160,8 +160,23 @@ def create_app(config=None, *, sessions_root=None):
     ) -> dict[str, Any]:
         """Register a pre-generated demo sample raster by filename."""
         from pathlib import Path
+        import importlib.util
+
+        safe_name = Path(filename).name
         demo_dir = Path(__file__).resolve().parent.parent.parent / "demo"
-        target = demo_dir / filename
+        target = demo_dir / safe_name
+        if not target.is_file():
+            tmp_demo = cfg.runs_dir.parent / "demo"
+            target = tmp_demo / safe_name
+            if not target.is_file():
+                gen_script = Path(__file__).resolve().parent.parent.parent / "tools" / "make_demo_scenes.py"
+                if gen_script.is_file():
+                    spec = importlib.util.spec_from_file_location("make_demo_scenes", gen_script)
+                    if spec and spec.loader:
+                        mod = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(mod)
+                        mod.main(out_dir=tmp_demo)
+        # resolved target above
         if not target.is_file():
             raise HTTPException(status_code=404, detail=f"demo file {filename} not found in {demo_dir}")
         record = session_of(request, session).add_image(

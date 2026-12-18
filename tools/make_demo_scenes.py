@@ -179,9 +179,9 @@ def save_png(array: np.ndarray, path: Path, gamma: float = 0.85) -> Path:
     Image.fromarray(hwc).save(path)
     return path
 
-def main() -> None:
+def main(out_dir: Path | None = None) -> Path:
     rng = np.random.default_rng(SEED)
-    out = Path(__file__).resolve().parent.parent / "demo"
+    out = Path(out_dir) if out_dir is not None else (Path(__file__).resolve().parent.parent / "demo")
     out.mkdir(parents=True, exist_ok=True)
 
     # 1. Urban Expansion bi-temporal pair (2020 vs 2024)
@@ -235,6 +235,7 @@ def main() -> None:
     print(f"[OK] Generated 8 high-quality realistic satellite demo scenes under: {out}")
     for path in sorted(out.iterdir()):
         print(f"  {path.name:32} {path.stat().st_size / 1024:8.0f} KB")
+    return out
 
 if __name__ == "__main__":
     main()
