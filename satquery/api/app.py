@@ -56,7 +56,7 @@ def _require_fastapi() -> None:
         ) from exc
 
 
-def create_app(config=None, *, sessions_root=None):
+def create_app(config=None, *, sessions_root=None, app=None):
     """Build the ASGI app. Imports FastAPI lazily so the CLI stays dependency-free."""
     _require_fastapi()
     from fastapi import Body, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
@@ -70,7 +70,7 @@ def create_app(config=None, *, sessions_root=None):
     cfg = config or get_config()
     store = SessionStore(sessions_root, config=cfg)
 
-    app = FastAPI(
+    app = app or FastAPI(
         title="SatQuery AI",
         version="0.1.0",
         description=(
