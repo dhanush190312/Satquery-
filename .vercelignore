@@ -1,0 +1,12 @@
+tests/
+notebooks/
+docs/
+data/
+runs/
+demo/
+*.md
+start_server.bat
+start_server.ps1
+Dockerfile
+powershell.cmd
+.env
