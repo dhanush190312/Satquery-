@@ -686,6 +686,191 @@ code {
   font-weight: 500;
   font-size: 0.88rem;
 }
+
+/* ------------------------------------------------------------------------- Deep Analysis & Animations */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes radarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.anim-in {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pipeline-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 720px) {
+  .pipeline-stepper { grid-template-columns: repeat(2, 1fr); }
+}
+
+.pipe-stage {
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.6rem;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  transition: all 0.3s ease;
+}
+
+.pipe-stage .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--subtle);
+  flex-shrink: 0;
+}
+
+.pipe-stage.active {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-glow);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.pipe-stage.active .dot {
+  background: var(--accent);
+  animation: pulse 0.9s infinite;
+}
+
+.pipe-stage.done {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: var(--ok);
+}
+
+.pipe-stage.done .dot {
+  background: var(--ok);
+}
+
+.deep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.telemetry-card {
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.telemetry-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.telemetry-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.telemetry-val {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.telemetry-bar {
+  height: 6px;
+  background: var(--chip);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.telemetry-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #4facfe, var(--ok));
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.compare-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  margin-top: 0.75rem;
+  user-select: none;
+  background: #050811;
+}
+
+.compare-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.compare-top {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  pointer-events: none;
+}
+
+.compare-badge {
+  position: absolute;
+  top: 10px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  background: rgba(9, 13, 22, 0.82);
+  color: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.compare-slider {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 0.5rem;
+  accent-color: var(--accent);
+  cursor: ew-resize;
+}
 </style>
 </head>
 <body>
@@ -755,8 +940,16 @@ code {
       </div>
       <div id="upload-err" class="err-text" style="margin-top: 0.5rem;"></div>
       
-      <label style="margin-top:1.25rem;">Quick Load Sample Datasets (1-Click Demo)</label>
-      <div class="example-chips" id="demo-chips" style="margin-top:0.35rem;">
+      <label for="sample-select" style="margin-top:1.25rem;">Sample Dataset Library (1-Click Load &amp; Analyze)</label>
+      <select id="sample-select" style="margin-bottom:0.5rem;">
+        <option value="">-- Choose a sample satellite scenario --</option>
+        <option value="demo-urban">🏙️ Urban Expansion (2020 vs 2024 Bi-temporal)</option>
+        <option value="demo-amazon">🌳 Amazon Deforestation (2020 vs 2024 Bi-temporal)</option>
+        <option value="demo-coastal">🚢 Coastal Harbor (Optical + SAR Fusion)</option>
+        <option value="demo-agri">🌾 Agricultural Crop Health (4-Band NDVI)</option>
+        <option value="demo-reservoir">🌊 City &amp; Reservoir (4-Band NIR / NDWI)</option>
+      </select>
+      <div class="example-chips" id="demo-chips" style="margin-top:0.25rem;">
         <div class="example-chip" id="demo-urban">🏙️ Urban Change (2020 vs 2024)</div>
         <div class="example-chip" id="demo-amazon">🌳 Deforestation (2020 vs 2024)</div>
         <div class="example-chip" id="demo-coastal">🚢 Coastal Harbor (Optical + SAR)</div>
@@ -802,6 +995,13 @@ code {
     <!-- HERO ANSWER BANNER -->
     <div id="answer-hero-container">
       <div class="glass-card answer-hero">
+        <div class="pipeline-stepper" id="pipeline-stepper">
+          <div class="pipe-stage" data-stage="0"><span class="dot"></span>1. Validate</div>
+          <div class="pipe-stage" data-stage="1"><span class="dot"></span>2. Prune</div>
+          <div class="pipe-stage" data-stage="2"><span class="dot"></span>3. Route</div>
+          <div class="pipe-stage" data-stage="3"><span class="dot"></span>4. Execute</div>
+          <div class="pipe-stage" data-stage="4"><span class="dot"></span>5. Compose</div>
+        </div>
         <div id="answer-body" class="answer-text">
           <span class="hint-text">Upload satellite imagery and enter a question to execute the ground-truth pipeline.</span>
         </div>
@@ -833,13 +1033,19 @@ code {
     <!-- TABBED HUB -->
     <section class="glass-card" style="flex:1;">
       <div class="tab-header">
-        <button class="tab-btn active" data-tab="tab-evidence">Verified Evidence</button>
-        <button class="tab-btn" data-tab="tab-overlays">Maps & Overlays</button>
+        <button class="tab-btn active" data-tab="tab-deep">Deep Analysis</button>
+        <button class="tab-btn" data-tab="tab-evidence">Verified Evidence</button>
+        <button class="tab-btn" data-tab="tab-overlays">Maps &amp; Overlays</button>
         <button class="tab-btn" data-tab="tab-trace">Execution Trace</button>
       </div>
       
+      <!-- TAB 0: DEEP ANALYSIS -->
+      <div id="tab-deep" class="tab-pane active">
+        <div id="deep-content"><p class="hint-text">Select a sample dataset or upload imagery to view animated spectral telemetry, before/after swipe comparison, and backend attribution.</p></div>
+      </div>
+
       <!-- TAB 1: EVIDENCE -->
-      <div id="tab-evidence" class="tab-pane active">
+      <div id="tab-evidence" class="tab-pane">
         <div id="evidence-content"><p class="hint-text">No evidence evaluated yet.</p></div>
       </div>
       
@@ -1020,7 +1226,17 @@ el("btn-reset").onclick = async () => {
   el("evidence-content").innerHTML = '<p class="hint-text">No evidence evaluated yet.</p>';
   el("artifacts-content").innerHTML = '<p class="hint-text">No visual maps or overlays produced for this query.</p>';
   el("trace-content").innerHTML = '<p class="hint-text">No trace history available.</p>';
+  el("deep-content").innerHTML = '<p class="hint-text">Select a sample dataset or upload imagery to view animated spectral telemetry, before/after swipe comparison, and backend attribution.</p>';
+  if (el("sample-select")) el("sample-select").value = "";
+  setPipelineStage(-1, false);
 };
+
+if (el("sample-select")) {
+  el("sample-select").onchange = () => {
+    const id = el("sample-select").value;
+    if (id && el(id)) el(id).click();
+  };
+}
 
 /* Example prompt chips */
 document.querySelectorAll(".example-chip[data-q]").forEach(chip => {
@@ -1029,6 +1245,7 @@ document.querySelectorAll(".example-chip[data-q]").forEach(chip => {
 
 /* Demo sample loader handler */
 async function loadDemoSample(chipId, files, defaultQuery) {
+  if (el("sample-select")) el("sample-select").value = chipId;
   const chips = document.querySelectorAll("#demo-chips .example-chip");
   chips.forEach(c => {
     c.style.pointerEvents = "none";
@@ -1092,12 +1309,35 @@ if (el("demo-reservoir")) {
 }
 
 /* ---------------------------------------------------------------- Execution & Results */
+let _pipeTimer = null;
+function setPipelineStage(activeIdx, allDone = false) {
+  document.querySelectorAll("#pipeline-stepper .pipe-stage").forEach((node, idx) => {
+    node.classList.remove("active", "done");
+    if (allDone || (activeIdx >= 0 && idx < activeIdx)) {
+      node.classList.add("done");
+    } else if (idx === activeIdx) {
+      node.classList.add("active");
+    }
+  });
+}
+
+function startPipelineAnimation() {
+  let stage = 0;
+  setPipelineStage(0, false);
+  clearInterval(_pipeTimer);
+  _pipeTimer = setInterval(() => {
+    stage = Math.min(4, stage + 1);
+    setPipelineStage(stage, false);
+  }, 260);
+}
+
 el("btn-ask").onclick = async () => {
   const query = el("query-input").value.trim();
   if (!query) return;
   
   el("btn-ask").disabled = true;
   el("answer-body").innerHTML = '<div class="hint-text">Running agentic loop: Validate → Prune → Route → Execute → Compose...</div>';
+  startPipelineAnimation();
   
   try {
     const body = { query };
@@ -1113,9 +1353,13 @@ el("btn-ask").onclick = async () => {
       body: JSON.stringify(body),
     });
     
+    clearInterval(_pipeTimer);
+    setPipelineStage(4, true);
     appState.lastResult = result;
     renderResult(result);
   } catch (e) {
+    clearInterval(_pipeTimer);
+    setPipelineStage(-1, false);
     el("answer-body").innerHTML = `<div class="err-text">Execution Error: ${esc(e.message)}</div>`;
   } finally {
     el("btn-ask").disabled = false;
@@ -1142,6 +1386,9 @@ function renderResult(r) {
   el("link-json").href = `${reportBase}&format=json`;
   el("export-bar").style.display = "flex";
   
+  /* Deep Analysis Tab */
+  renderDeepAnalysis(r);
+
   /* Evidence Tab */
   const cites = r.citations || [];
   if (cites.length) {
@@ -1199,6 +1446,101 @@ function renderResult(r) {
       </div>`;
   } else {
     el("trace-content").innerHTML = '<p class="hint-text">No trace entries logged.</p>';
+  }
+}
+
+function renderDeepAnalysis(r) {
+  const cites = r.citations || [];
+  const cards = [];
+
+  const confPct = Math.round((r.confidence || 0) * 100);
+  cards.push({
+    label: "Grounding Confidence",
+    value: `${confPct}%`,
+    fill: Math.max(4, confPct),
+  });
+
+  for (const c of cites) {
+    const raw = String(c.value ?? "");
+    const m = raw.match(/-?\d+(?:\.\d+)?/);
+    let fill = 55;
+    if (m) {
+      const n = Math.abs(parseFloat(m[0]));
+      fill = raw.includes("%") ? Math.min(100, Math.max(4, n)) : Math.min(100, Math.max(8, n * 100));
+    }
+    cards.push({
+      label: `${c.key || c.claim || "Metric"} (${c.tool || "tool"})`,
+      value: raw,
+      fill,
+    });
+  }
+
+  cards.push({
+    label: "Pipeline Latency",
+    value: `${r.duration_ms ?? 0} ms`,
+    fill: Math.min(100, Math.max(12, Math.round((r.duration_ms || 50) / 15))),
+  });
+
+  const telemetryHtml = `
+    <div class="deep-grid">
+      ${cards.map((c, idx) => `
+        <div class="telemetry-card anim-in" style="animation-delay:${idx * 55}ms;">
+          <div class="telemetry-label">${esc(c.label)}</div>
+          <div class="telemetry-val">${esc(c.value)}</div>
+          <div class="telemetry-bar"><div class="telemetry-fill" data-fill="${c.fill}"></div></div>
+        </div>
+      `).join('')}
+    </div>`;
+
+  let compareHtml = "";
+  if (appState.images.length === 2) {
+    const [a, b] = appState.images;
+    const urlA = `/api/v1/images/${encodeURIComponent(a.image_id)}/preview?session=${encodeURIComponent(SESSION)}`;
+    const urlB = `/api/v1/images/${encodeURIComponent(b.image_id)}/preview?session=${encodeURIComponent(SESSION)}`;
+    compareHtml = `
+      <div class="anim-in" style="margin-top:0.5rem;">
+        <h3 style="margin:0 0 0.25rem; font-size:0.9rem; font-family:var(--font-heading);">Interactive Before / After Swipe Comparison</h3>
+        <div class="hint-text" style="margin-bottom:0.5rem;">Drag slider to compare <code>${esc(a.original_name)}</code> vs <code>${esc(b.original_name)}</code></div>
+        <div class="compare-wrap" id="compare-wrap">
+          <img src="${urlB}" alt="${esc(b.original_name)}">
+          <div class="compare-top" id="compare-top" style="clip-path: inset(0 50% 0 0);">
+            <img src="${urlA}" alt="${esc(a.original_name)}">
+          </div>
+          <div class="compare-divider" id="compare-divider" style="left:50%;"></div>
+          <span class="compare-badge" style="left:10px;">${esc(a.original_name)}</span>
+          <span class="compare-badge" style="right:10px;">${esc(b.original_name)}</span>
+        </div>
+        <input type="range" min="0" max="100" value="50" class="compare-slider" id="compare-slider" aria-label="Before after comparison slider">
+      </div>`;
+  }
+
+  const backends = r.backends || {};
+  const backendItems = Object.entries(backends).map(([slot, info]) => {
+    const bName = typeof info === "string" ? info : (info?.backend || JSON.stringify(info));
+    return `<span class="chip">${esc(slot)}: <b>${esc(bName)}</b></span>`;
+  }).join(" ");
+
+  el("deep-content").innerHTML = `
+    ${telemetryHtml}
+    ${compareHtml}
+    <div class="anim-in" style="margin-top:1.1rem; display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+      <span style="font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;">Active Backends:</span>
+      ${backendItems || '<span class="hint-text">Deterministic fallback</span>'}
+    </div>`;
+
+  requestAnimationFrame(() => {
+    document.querySelectorAll("#deep-content .telemetry-fill").forEach(bar => {
+      bar.style.width = `${bar.dataset.fill}%`;
+    });
+  });
+
+  const slider = el("compare-slider");
+  if (slider) {
+    slider.oninput = () => {
+      const v = slider.value;
+      if (el("compare-top")) el("compare-top").style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+      if (el("compare-divider")) el("compare-divider").style.left = `${v}%`;
+    };
   }
 }
 
