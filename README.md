@@ -1,5 +1,7 @@
 # SatQuery AI
 
+**Live Web App:** [https://satquery-ai-three-pi.vercel.app/](https://satquery-ai-three-pi.vercel.app/) | **API Docs:** [https://satquery-ai-three-pi.vercel.app/docs](https://satquery-ai-three-pi.vercel.app/docs)
+
 Agentic vision-language assistant for satellite imagery (ISRO/SAC challenge).
 Upload one or two remote-sensing images, ask a question in natural language, get
 an evidence-grounded answer with a confidence figure and an auditable execution
