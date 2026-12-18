@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SatQuery AI — Agentic Satellite Imagery Assistant</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f2fe' stroke-width='2'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -754,12 +755,13 @@ code {
       </div>
       <div id="upload-err" class="err-text" style="margin-top: 0.5rem;"></div>
       
-      <label style="margin-top:1.25rem;">Quick Load Sample Datasets</label>
-      <div class="example-chips" style="margin-top:0.35rem;">
+      <label style="margin-top:1.25rem;">Quick Load Sample Datasets (1-Click Demo)</label>
+      <div class="example-chips" id="demo-chips" style="margin-top:0.35rem;">
         <div class="example-chip" id="demo-urban">🏙️ Urban Change (2020 vs 2024)</div>
         <div class="example-chip" id="demo-amazon">🌳 Deforestation (2020 vs 2024)</div>
         <div class="example-chip" id="demo-coastal">🚢 Coastal Harbor (Optical + SAR)</div>
         <div class="example-chip" id="demo-agri">🌾 Crop Health (4-Band NDVI)</div>
+        <div class="example-chip" id="demo-reservoir">🌊 City &amp; Reservoir (4-Band NIR)</div>
       </div>
 
       <label style="margin-top:1rem;">Registered Rasters</label>
@@ -856,7 +858,13 @@ code {
 </main>
 
 <script>
-const SESSION = new URLSearchParams(location.search).get("session") || "default";
+const SESSION = new URLSearchParams(location.search).get("session")
+  || sessionStorage.getItem("satquery_session")
+  || (() => {
+    const id = "s_" + Math.random().toString(36).slice(2, 10);
+    sessionStorage.setItem("satquery_session", id);
+    return id;
+  })();
 
 const api = async (path, opts = {}) => {
   const res = await fetch(path, {
@@ -916,7 +924,7 @@ async function refreshImages() {
       el("pair-info").innerHTML = `
         <div class="img-card" style="border-color: ${c.ok ? 'var(--ok)' : 'var(--bad)'}; margin-top:0.75rem;">
           <div class="img-meta">
-            <b>Bi-temporal Pair:</b> <span class="chip ${c.ok ? 'ok' : 'bad'}">${esc(c.pair_type)} ${c.ok ? '✓ Compatible' : '✕ Unusable'}</span>
+            <b>${c.pair_type === 'cross_modal' ? 'Cross-Modal Pair:' : 'Bi-temporal Pair:'}</b> <span class="chip ${c.ok ? 'ok' : 'bad'}">${esc(c.pair_type)} ${c.ok ? '✓ Compatible' : '✕ Unusable'}</span>
             <div style="font-size:0.78rem; color:var(--muted); margin-top:0.25rem;">
               ${(c.reasons || []).map(esc).join('<br>')}
             </div>
@@ -1020,9 +1028,16 @@ document.querySelectorAll(".example-chip[data-q]").forEach(chip => {
 });
 
 /* Demo sample loader handler */
-async function loadDemoSample(files, defaultQuery) {
+async function loadDemoSample(chipId, files, defaultQuery) {
+  const chips = document.querySelectorAll("#demo-chips .example-chip");
+  chips.forEach(c => {
+    c.style.pointerEvents = "none";
+    c.style.opacity = c.id === chipId ? "1" : "0.55";
+    c.style.borderColor = c.id === chipId ? "var(--accent)" : "";
+    c.style.background = c.id === chipId ? "var(--accent-glow)" : "";
+  });
   try {
-    el("upload-err").innerHTML = '<span style="color:var(--accent);">Loading sample imagery into workspace...</span>';
+    el("upload-err").innerHTML = '<span style="color:var(--accent);">Generating & loading sample imagery into workspace...</span>';
     await api(`/api/v1/sessions/${encodeURIComponent(SESSION)}`, { method: "DELETE" });
     appState = { images: [], pair: null, lastResult: null };
     for (const item of files) {
@@ -1034,33 +1049,46 @@ async function loadDemoSample(files, defaultQuery) {
     await refreshImages();
     if (defaultQuery) el("query-input").value = defaultQuery;
     el("upload-err").textContent = "";
+    if (defaultQuery && appState.images.length > 0) {
+      el("btn-ask").click();
+    }
   } catch (e) {
     el("upload-err").textContent = "Sample load error: " + e.message;
+  } finally {
+    chips.forEach(c => {
+      c.style.pointerEvents = "";
+      c.style.opacity = "";
+    });
   }
 }
 
 if (el("demo-urban")) {
-  el("demo-urban").onclick = () => loadDemoSample([
+  el("demo-urban").onclick = () => loadDemoSample("demo-urban", [
     { filename: "urban_expansion_2020.png" },
     { filename: "urban_expansion_2024.png" }
   ], "What changed between 2020 and 2024?");
 }
 if (el("demo-amazon")) {
-  el("demo-amazon").onclick = () => loadDemoSample([
+  el("demo-amazon").onclick = () => loadDemoSample("demo-amazon", [
     { filename: "amazon_deforestation_2020.png" },
     { filename: "amazon_deforestation_2024.png" }
   ], "How much forest area was cleared?");
 }
 if (el("demo-coastal")) {
-  el("demo-coastal").onclick = () => loadDemoSample([
+  el("demo-coastal").onclick = () => loadDemoSample("demo-coastal", [
     { filename: "coastal_harbor_4band.npy", modality: "optical" },
     { filename: "coastal_harbor_sar_vv_vh.npy", modality: "sar" }
   ], "Classify land cover using optical and SAR fusion.");
 }
 if (el("demo-agri")) {
-  el("demo-agri").onclick = () => loadDemoSample([
+  el("demo-agri").onclick = () => loadDemoSample("demo-agri", [
     { filename: "agricultural_health_4band.npy", modality: "optical" }
   ], "How much of the scene is vegetation?");
+}
+if (el("demo-reservoir")) {
+  el("demo-reservoir").onclick = () => loadDemoSample("demo-reservoir", [
+    { filename: "city_2019_4band.npy", modality: "optical" }
+  ], "Locate water bodies and measure vegetation.");
 }
 
 /* ---------------------------------------------------------------- Execution & Results */
